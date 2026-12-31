@@ -88,3 +88,59 @@ jobs:
             macecraft.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  desktop:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.9'
+
+      - name: Short code for this build
+        id: sha
+        shell: bash
+        run: echo "short=$(echo $GITHUB_SHA | cut -c1-7)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the desktop jar
+        shell: bash
+        run: gradle -p desktop fatJar --no-daemon --stacktrace
+
+      - name: Package the Windows exe with jpackage
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp desktop/build/libs/macecraft-desktop.jar dist/
+          jpackage --type app-image --name MaceCraft --input dist --main-jar macecraft-desktop.jar --main-class com.ace.macecraft.desktop.MainKt --dest out
+          ls -la out/MaceCraft
+          sha256sum out/MaceCraft/MaceCraft.exe
+
+      - name: Zip the app folder
+        shell: pwsh
+        run: |
+          $short = "${{ steps.sha.outputs.short }}"
+          Compress-Archive -Path "out/MaceCraft" -DestinationPath "MaceCraft-Windows-$short.zip" -Force
+          Copy-Item "MaceCraft-Windows-$short.zip" "MaceCraft-Windows.zip" -Force
+          Get-Item "MaceCraft-Windows-$short.zip" | Format-List Name, Length
+          Get-FileHash "MaceCraft-Windows-$short.zip" -Algorithm SHA256 | Format-List
+          Get-Item "out/MaceCraft/MaceCraft.exe" | Format-List Name, Length
+          Get-FileHash "out/MaceCraft/MaceCraft.exe" -Algorithm SHA256 | Format-List
+
+      - name: Publish the Windows build
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: MaceCraft APK
+          body: 'MaceCraft, built from the latest commit. Android: tap the .apk file with the short code in its name, that is the newest one; arm64 on a 64-bit phone, arm32 on an older 32-bit phone. Windows: download MaceCraft-Windows.zip, unzip the whole folder and run MaceCraft.exe inside it.'
+          files: |
+            MaceCraft-Windows-${{ steps.sha.outputs.short }}.zip
+            MaceCraft-Windows.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
