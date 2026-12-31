@@ -211,10 +211,10 @@ class VStack : JPanel() {
     }
 
     fun addRow(c: Component, gap: Int = 8) {
-        c.alignmentX = Component.LEFT_ALIGNMENT
+        c.setAlignmentX(Component.LEFT_ALIGNMENT)
         add(c)
         val s = Box.createVerticalStrut(gap)
-        s.alignmentX = Component.LEFT_ALIGNMENT
+        s.setAlignmentX(Component.LEFT_ALIGNMENT)
         add(s)
     }
 }
@@ -575,7 +575,7 @@ class MainFrame : JFrame("MaceCraft") {
         defaultCloseOperation = EXIT_ON_CLOSE
         minimumSize = Dimension(900, 600)
         size = Dimension(1060, 740)
-        locationRelativeTo(null)
+        setLocationRelativeTo(null)
 
         val root = JPanel(BorderLayout())
         root.background = Col.bg
@@ -965,7 +965,7 @@ class MainFrame : JFrame("MaceCraft") {
                     l.alignmentX = Component.LEFT_ALIGNMENT
                     listPanel.add(l)
                     val s = Box.createVerticalStrut(8)
-                    s.alignmentX = Component.LEFT_ALIGNMENT
+                    s.setAlignmentX(Component.LEFT_ALIGNMENT)
                     listPanel.add(s)
                 }
             }
