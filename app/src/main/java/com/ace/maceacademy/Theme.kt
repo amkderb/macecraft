@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -260,11 +259,13 @@ fun RankBlock(rankKey: String, size: Dp, modifier: Modifier = Modifier) {
         "diamond" -> Color(0xFF4AEDD9); "netherite" -> Color(0xFF5A4A43); else -> Color(0xFFFFD54A)
     }
     Canvas(modifier.size(size)) {
+        val sw = this.size.width
+        val sh = this.size.height
         val px = size.toPx() / 10f
-        drawRect(Color(0xFF0B0F1A), size = size)
-        drawRect(base, topLeft = Offset(px, px), size = Size(size.width - 2 * px, size.height - 2 * px))
-        drawRect(base.copy(alpha = 0.55f), topLeft = Offset(px, px), size = Size(size.width - 2 * px, px * 2))
-        drawRect(Color(0x44000000), topLeft = Offset(px, size.height - px * 3), size = Size(size.width - 2 * px, px * 2))
+        drawRect(Color(0xFF0B0F1A), size = this.size)
+        drawRect(base, topLeft = Offset(px, px), size = Size(sw - 2 * px, sh - 2 * px))
+        drawRect(base.copy(alpha = 0.55f), topLeft = Offset(px, px), size = Size(sw - 2 * px, px * 2))
+        drawRect(Color(0x44000000), topLeft = Offset(px, sh - px * 3), size = Size(sw - 2 * px, px * 2))
         val inner = base.copy(alpha = 0.35f)
         drawRect(inner, topLeft = Offset(px * 3, px * 4), size = Size(px * 2, px * 2))
         drawRect(inner, topLeft = Offset(px * 6, px * 6), size = Size(px * 1.5f, px * 1.5f))
