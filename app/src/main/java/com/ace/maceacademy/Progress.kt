@@ -100,7 +100,7 @@ object ProgressStore {
             fightLog = fromFights(p.getString("fightLog", "")),
             loadout = fromStrSet(p.getString("loadout", "")),
             ach = fromStrSet(p.getString("ach", "")),
-            glossarySeen = p.getString("glossarySeen", "").split("||").filter { it.isNotEmpty() }.toSet(),
+            glossarySeen = (p.getString("glossarySeen", "") ?: "").split("||").filter { it.isNotEmpty() }.toSet(),
             streak = p.getInt("streak", 0),
             lastDay = p.getString("lastDay", "") ?: "",
             dailyDay = p.getString("dailyDay", "") ?: "",
