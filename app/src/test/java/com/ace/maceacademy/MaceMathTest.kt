@@ -56,8 +56,11 @@ class MaceMathTest {
     fun blocksToKillIsLowerWithDensityAndBreach() {
         val none = MaceMath.ARMORS[0]
         val netherite = MaceMath.ARMORS.last()
-        val plain = MaceMath.blocksToKill(armor = none, density = 0, breach = 0)
-        val dense = MaceMath.blocksToKill(armor = none, density = 5, breach = 0)
+        // Unarmored: the 2-block crit smash already does 21, so the search floor is 2.
+        assertEquals(2, MaceMath.blocksToKill(armor = none, density = 0, breach = 0))
+        // Density only shows on an armored target, where there is room above the floor.
+        val plain = MaceMath.blocksToKill(armor = netherite, density = 0, breach = 0)
+        val dense = MaceMath.blocksToKill(armor = netherite, density = 5, breach = 0)
         assertTrue(dense < plain)
         val breach = MaceMath.blocksToKill(armor = netherite, density = 0, breach = 4)
         val noBreach = MaceMath.blocksToKill(armor = netherite, density = 0, breach = 0)
